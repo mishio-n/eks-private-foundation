@@ -111,6 +111,10 @@ python3 scripts/preview_gitops_demo.py \
 
 アカウント ID は実値に置き換えてください。ブラウザで `http://127.0.0.1:18080/` を開き、`GitOps deployment succeeded` を確認します。スクリプトは一時 kubeconfig を使用し、CA 検証と IAM 認証を有効にしたまま `kubectl port-forward` を実行します。待ち受けは localhost のみです。`Ctrl+C` で終了し、Pod が置き換わって接続が切れたら再実行します。
 
+## Headlamp でクラスターを確認
+
+[Headlamp デスクトップの導入手順](docs/headlamp-desktop.md)に従うと、PC の kubeconfig と既存 IAM ロールで EKS の Pod を確認できます。クラスターへの追加デプロイや Headlamp 用の port-forward は不要です。
+
 ## 5. 公開時の扱い
 
 初回にローカル hook を有効化します。
