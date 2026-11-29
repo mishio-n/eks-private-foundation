@@ -1,0 +1,10 @@
+# Replace the example account, repository and digest before deployment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gitops-demo
+resources:
+  - ../../base
+images:
+  - name: gitops-demo
+    newName: 123456789012.dkr.ecr.ap-northeast-1.amazonaws.com/agent-platform-dev/gitops-demo
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000

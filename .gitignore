@@ -1,0 +1,31 @@
+# Terraform runtime, credentials and environment-specific inputs
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+*.tfvars
+*.tfvars.json
+backend.hcl
+*.backend.hcl
+*.local.*
+crash.log
+crash.*.log
+*.log
+# Public examples and dependency lock files ARE versioned.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.kube/
+kubeconfig
+kubeconfig.*
+credentials
+id_rsa*
+id_ed25519*
+.DS_Store
+__pycache__/
+*.pyc

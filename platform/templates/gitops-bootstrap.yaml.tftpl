@@ -1,0 +1,67 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: gitops-demo-dev
+  namespace: argocd
+spec:
+  description: Dev smoke test, restricted to the gitops-demo namespace
+  sourceNamespaces:
+    - argocd
+  sourceRepos:
+    - ${jsonencode(repository_url)}
+  destinations:
+    - server: ${jsonencode(cluster_arn)}
+      namespace: gitops-demo
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ${jsonencode(cluster_name)}
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: cluster
+type: Opaque
+stringData:
+  name: ${jsonencode(cluster_name)}
+  server: ${jsonencode(cluster_arn)}
+  project: gitops-demo-dev
+
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-demo-dev
+  namespace: argocd
+spec:
+  project: gitops-demo-dev
+  source:
+    repoURL: ${jsonencode(repository_url)}
+    targetRevision: main
+    path: ${jsonencode(gitops_path)}
+  destination:
+    server: ${jsonencode(cluster_arn)}
+    namespace: gitops-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
