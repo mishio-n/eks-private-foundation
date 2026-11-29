@@ -151,4 +151,6 @@ git diff --cached --stat
 
 ## 削除
 
+[検証終了時の詳しい削除手順](docs/teardown.md)に、アプリ・platform・基盤の削除順、state の退避、残存リソースと S3 旧バージョンの確認をまとめています。
+
 アプリを停止・削除する場合は、先に Git／Argo CD 側で扱います。Capability の削除ポリシーは `RETAIN` なので、Capability を削除してもアプリは自動削除されません。ECR はイメージが残ると削除に失敗します。削除対象を確認し、platform、基盤の順に destroy の plan を作成して適用してください。基盤の削除はロググループと保存ログも削除します。state バケットと Identity Center インスタンス・個人ユーザーはこの Terraform の管理対象外です。
